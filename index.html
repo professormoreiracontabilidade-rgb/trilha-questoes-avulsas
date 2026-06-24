@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trilha Mobile - Professor Moreira</title>
+<style>
+  :root{
+    --azul:#172554;
+    --azul2:#2563eb;
+    --roxo:#6d28d9;
+    --rosa:#fce7f3;
+    --verde:#16a34a;
+    --vermelho:#dc2626;
+    --fundo:#f8fafc;
+    --card:#ffffff;
+    --texto:#111827;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#dbeafe,#f8fafc);font-family:Arial, Helvetica, sans-serif;color:var(--texto)}
+  .app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px 12px 96px}
+  .screen{display:none;animation:fade .25s ease-in-out}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .header{background:var(--azul);color:#fff;border-radius:22px;padding:18px 14px;text-align:center;box-shadow:0 8px 20px #0002;margin-bottom:14px}
+  .header .curso{font-weight:800;letter-spacing:.5px;font-size:18px;text-transform:uppercase}
+  .header .sub{font-size:14px;margin-top:6px;color:#bfdbfe}
+  .card{background:var(--card);border-radius:22px;padding:18px 16px;margin:12px 0;box-shadow:0 8px 22px #00000018;border:1px solid #e5e7eb}
+  h1{font-size:30px;line-height:1.1;margin:12px 0;color:var(--azul);text-align:center}
+  h2{font-size:22px;margin:6px 0 12px;color:var(--azul)}
+  h3{font-size:19px;margin:10px 0;color:var(--roxo)}
+  p,li{font-size:18px;line-height:1.45}
+  .tag{display:inline-block;background:#ede9fe;color:#4c1d95;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;margin:4px 4px 4px 0}
+  .question{font-size:18.5px;line-height:1.45;font-weight:600}
+  .options{margin-top:12px;display:grid;gap:10px}
+  .opt{background:#f1f5f9;border:2px solid #e2e8f0;border-radius:16px;padding:12px;font-size:17px;line-height:1.35}
+  .answer{background:#dcfce7;border:2px solid #86efac;border-radius:18px;padding:14px;margin-top:12px}
+  .wrong{background:#fee2e2;border:2px solid #fecaca;border-radius:18px;padding:14px;margin-top:12px}
+  .macete{background:#fffbeb;border:2px solid #fde68a;border-radius:18px;padding:14px;margin-top:12px}
+  .mini{font-size:15px;color:#475569;text-align:center;margin-top:8px}
+  .progress{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+  .bar{height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);width:0%}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:#ffffffee;backdrop-filter:blur(10px);border-top:1px solid #e5e7eb;padding:10px 10px;display:flex;justify-content:center;gap:8px}
+  button{border:0;border-radius:14px;padding:12px 13px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:var(--azul2);box-shadow:0 4px 10px #0002}
+  button.secondary{background:#64748b}
+  button.danger{background:#be123c}
+  .center{text-align:center}
+  .bigbtn{font-size:18px;padding:15px 20px;margin-top:12px;background:var(--roxo)}
+  .small{font-size:15px;color:#475569}
+  .divider{height:1px;background:#e5e7eb;margin:14px 0}
+  .pillrow{text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="screen active" data-title="Início">
+  <div class="header"><div class="curso">Curso de Contabilidade Professor Moreira</div><div class="sub">CFC na Palma da Mão</div></div>
+  <div class="card center">
+    <h1>Trilha Mobile</h1>
+    <h2>Contabilidade Geral</h2>
+    <p>Questões curtas, objetivas e com comentários rápidos.</p>
+    <div class="pillrow">
+      <span class="tag">CPC 01</span><span class="tag">Estrutura Conceitual</span><span class="tag">Contas</span><span class="tag">NBC TG 25</span><span class="tag">NBC TG 18</span>
+    </div>
+    <p class="small">Toque em avançar para estudar. Cada tela foi pensada para celular.</p>
+    <button class="bigbtn" onclick="go(1)">Começar a Trilha</button>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div>
+  <div class="card">
+    <h2>Questão 1</h2>
+    <p class="question">Redução ao Valor Recuperável de Ativos se aplica a todos os ativos a seguir, EXCETO a:</p>
+    <div class="options"><div class="opt">a) Ativo Intangível.</div><div class="opt">b) Estoque.</div><div class="opt">c) Imobilizado.</div><div class="opt">d) Investimento em Controlada.</div></div>
+  </div>
+  <div class="card answer"><h3>Gabarito: B) Estoque</h3><p>Estoques não seguem o CPC 01. Eles possuem regra própria no CPC 16: menor valor entre custo e valor realizável líquido.</p></div>
+  <div class="macete"><b>Macete:</b> CPC 01 combina com ativos de longo prazo: imobilizado, intangível e investimentos.</div>
+</section>
+
+<section class="screen"><div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div><div class="card"><h2>Questão 2</h2><p class="question">A Redução ao Valor Recuperável de Ativos, conforme o CPC 01, aplica-se aos ativos abaixo, EXCETO:</p><div class="options"><div class="opt">a) Ativo Imobilizado.</div><div class="opt">b) Ativo Intangível.</div><div class="opt">c) Estoque.</div><div class="opt">d) Investimento em Coligada.</div></div></div><div class="card answer"><h3>Gabarito: C) Estoque</h3><p>O estoque é tratado pelo CPC 16, e não pelo CPC 01.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div><div class="card"><h2>Questão 3</h2><p class="question">Assinale o ativo que NÃO está sujeito ao teste de recuperabilidade previsto no CPC 01:</p><div class="options"><div class="opt">a) Marca registrada com vida útil indefinida.</div><div class="opt">b) Edifício utilizado pela empresa.</div><div class="opt">c) Estoque de mercadorias para revenda.</div><div class="opt">d) Equipamento industrial.</div></div></div><div class="card answer"><h3>Gabarito: C) Estoque de mercadorias</h3><p>Marcas, edifícios e equipamentos podem sofrer impairment. Estoques seguem norma própria.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div><div class="card"><h2>Questão 4</h2><p class="question">De acordo com o CPC 01, qual ativo possui norma específica para mensuração de perdas, não sendo abrangido pelo teste de impairment?</p><div class="options"><div class="opt">a) Software.</div><div class="opt">b) Veículo.</div><div class="opt">c) Patente.</div><div class="opt">d) Estoque.</div></div></div><div class="card answer"><h3>Gabarito: D) Estoque</h3><p>Estoques são avaliados pelo menor valor entre custo e valor realizável líquido.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div><div class="card"><h2>Questão 5</h2><p class="question">A respeito da aplicação do CPC 01, assinale a alternativa correta.</p><div class="options"><div class="opt">a) Aplica-se aos estoques.</div><div class="opt">b) Aplica-se aos ativos imobilizados.</div><div class="opt">c) Aplica-se exclusivamente aos ativos intangíveis.</div><div class="opt">d) Não se aplica a investimentos.</div></div></div><div class="card answer"><h3>Gabarito: B) Ativos imobilizados</h3><p>O CPC 01 aplica-se a imobilizado, intangível e investimentos, entre outros ativos.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 1</div><div class="sub">CPC 01 - Recuperabilidade</div></div><div class="card"><h2>Questão 6</h2><p class="question">O CPC 01 não se aplica ao seguinte ativo:</p><div class="options"><div class="opt">a) Ativo Imobilizado.</div><div class="opt">b) Ativo Intangível.</div><div class="opt">c) Estoque.</div><div class="opt">d) Investimento em Controlada.</div></div></div><div class="card answer"><h3>Gabarito: C) Estoque</h3><p>Estoque é CPC 16. Imobilizado, intangível e investimentos podem ser abrangidos pelo CPC 01.</p></div></section>
+
+<section class="screen"><div class="header"><div class="curso">Bloco 2</div><div class="sub">Estrutura Conceitual</div></div><div class="card"><h2>Questão 7</h2><p class="question">Para a informação contábil-financeira ser útil, ela precisa ter quais características qualitativas fundamentais?</p><div class="options"><div class="opt">a) Comparabilidade e valor justo.</div><div class="opt">b) Relevância e representação fidedigna.</div><div class="opt">c) Tempestividade e materialidade.</div><div class="opt">d) Verificabilidade e objetividade.</div></div></div><div class="card answer"><h3>Gabarito: B) Relevância e representação fidedigna</h3><p>As características fundamentais são relevância e representação fidedigna.</p></div><div class="macete"><b>Macete:</b> Fundamentais = RR.</div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 2</div><div class="sub">Estrutura Conceitual</div></div><div class="card"><h2>Questão 8</h2><p class="question">NÃO é considerada característica qualitativa de melhoria:</p><div class="options"><div class="opt">a) Comparabilidade.</div><div class="opt">b) Compreensibilidade.</div><div class="opt">c) Representação Fidedigna.</div><div class="opt">d) Tempestividade.</div></div></div><div class="card answer"><h3>Gabarito: C) Representação Fidedigna</h3><p>Representação fidedigna é característica fundamental, não de melhoria.</p></div><div class="macete"><b>Melhoria = CVTC:</b> Comparabilidade, Verificabilidade, Tempestividade e Compreensibilidade.</div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 2</div><div class="sub">Estrutura Conceitual</div></div><div class="card"><h2>Questão 9</h2><p class="question">Qual característica permite que a informação faça diferença nas decisões dos usuários?</p><div class="options"><div class="opt">a) Tempestividade.</div><div class="opt">b) Verificabilidade.</div><div class="opt">c) Relevância.</div><div class="opt">d) Comparabilidade.</div></div></div><div class="card answer"><h3>Gabarito: C) Relevância</h3><p>Informação relevante é aquela capaz de influenciar decisões.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 2</div><div class="sub">Estrutura Conceitual</div></div><div class="card"><h2>Questão 10</h2><p class="question">A informação que retrata adequadamente os fenômenos econômicos que pretende representar possui qual característica?</p><div class="options"><div class="opt">a) Comparabilidade.</div><div class="opt">b) Tempestividade.</div><div class="opt">c) Verificabilidade.</div><div class="opt">d) Representação Fidedigna.</div></div></div><div class="card answer"><h3>Gabarito: D) Representação Fidedigna</h3><p>Representação fidedigna significa informação completa, neutra e livre de erro.</p></div></section>
+
+<section class="screen"><div class="header"><div class="curso">Bloco 3</div><div class="sub">Contas Contábeis</div></div><div class="card"><h2>Questão 11</h2><p class="question">Assinale a opção que apresenta apenas contas de natureza devedora passíveis de integrar o Ativo de uma empresa comercial.</p><div class="options"><div class="opt">a) Adiantamentos a Clientes; Provisão para Riscos Fiscais; Credores por Financiamentos; IR sobre salários.</div><div class="opt">b) Ágio na Emissão de Ações; Alienação de Bônus de Subscrição; Reservas de Incentivos Fiscais.</div><div class="opt">c) Depósitos Restituíveis; Depósitos a Prazo Fixo; Prêmios de Seguros a Apropriar; Comissões Pagas Antecipadamente.</div><div class="opt">d) Perdas Estimadas; Ajuste a Valor Presente de Clientes; Depreciação Acumulada.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>Todas as contas da alternativa C são contas de natureza devedora e integram o Ativo.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 3</div><div class="sub">Contas Contábeis</div></div><div class="card"><h2>Questão 12</h2><p class="question">Assinale a alternativa que contém apenas contas de natureza devedora.</p><div class="options"><div class="opt">a) Caixa; Bancos; Clientes; Estoques.</div><div class="opt">b) Fornecedores; Salários a Pagar; Empréstimos a Pagar.</div><div class="opt">c) Capital Social; Reserva Legal; Lucros Acumulados.</div><div class="opt">d) Receita de Vendas; Receita Financeira; Ganhos.</div></div></div><div class="card answer"><h3>Gabarito: A</h3><p>Ativo possui natureza normalmente devedora.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 3</div><div class="sub">Contas Contábeis</div></div><div class="card"><h2>Questão 13</h2><p class="question">Assinale a alternativa que apresenta apenas contas retificadoras do Ativo.</p><div class="options"><div class="opt">a) Depreciação Acumulada; AVP de Clientes; Perdas Estimadas; Perda por Impairment.</div><div class="opt">b) Caixa; Clientes; Estoques; Bancos.</div><div class="opt">c) Fornecedores; Salários a Pagar; Empréstimos.</div><div class="opt">d) Capital Social; Reserva Legal; Reserva de Lucros.</div></div></div><div class="card answer"><h3>Gabarito: A</h3><p>Contas retificadoras do ativo possuem natureza credora e reduzem ativos.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 3</div><div class="sub">Contas Contábeis</div></div><div class="card"><h2>Questão 14</h2><p class="question">Assinale a alternativa que contém apenas contas classificadas no Ativo Circulante.</p><div class="options"><div class="opt">a) Caixa; Clientes; Estoques; Aplicações de liquidez imediata.</div><div class="opt">b) Imóveis; Máquinas; Veículos; Marcas.</div><div class="opt">c) Capital Social; Reservas de Lucros; Lucros Acumulados.</div><div class="opt">d) Fornecedores; Salários a Pagar; Provisões.</div></div></div><div class="card answer"><h3>Gabarito: A</h3><p>São bens e direitos realizáveis no curto prazo ou no ciclo operacional.</p></div></section>
+
+<section class="screen"><div class="header"><div class="curso">Bloco 4</div><div class="sub">NBC TG 25 - Ativo Contingente</div></div><div class="card"><h2>Questão 15</h2><p class="question">A respeito do Ativo Contingente, assinale a opção INCORRETA.</p><div class="options"><div class="opt">a) A entidade não deve reconhecer um ativo contingente.</div><div class="opt">b) É divulgado quando for provável a entrada de benefícios econômicos.</div><div class="opt">c) Quando o ganho é praticamente certo, o ativo relacionado deve ser reconhecido.</div><div class="opt">d) Surgem normalmente de evento planejado ou esperado.</div></div></div><div class="card answer"><h3>Gabarito: D</h3><p>Ativos contingentes surgem de eventos não planejados ou inesperados.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 4</div><div class="sub">NBC TG 25 - Ativo Contingente</div></div><div class="card"><h2>Questão 16</h2><p class="question">Um ativo contingente deve ser reconhecido contabilmente quando:</p><div class="options"><div class="opt">a) For possível a entrada de benefícios econômicos.</div><div class="opt">b) For provável a entrada de benefícios econômicos.</div><div class="opt">c) A realização do ganho for praticamente certa.</div><div class="opt">d) Existir apenas expectativa de ganho futuro.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>Quando a entrada é praticamente certa, o ativo deixa de ser contingente.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 4</div><div class="sub">NBC TG 25 - Ativo Contingente</div></div><div class="card"><h2>Questão 17</h2><p class="question">Quando a entrada de benefícios econômicos for provável, mas não praticamente certa, o tratamento adequado é:</p><div class="options"><div class="opt">a) Reconhecer no Ativo.</div><div class="opt">b) Reconhecer em conta de compensação.</div><div class="opt">c) Divulgar em notas explicativas.</div><div class="opt">d) Não divulgar nem reconhecer.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>Ativo contingente provável é divulgado, mas não reconhecido.</p></div><div class="macete"><b>Regra:</b> possível = nada; provável = nota; praticamente certo = reconhece.</div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 4</div><div class="sub">NBC TG 25 - Ativo Contingente</div></div><div class="card"><h2>Questão 18</h2><p class="question">Assinale a alternativa correta sobre ativos contingentes.</p><div class="options"><div class="opt">a) Devem ser sempre reconhecidos.</div><div class="opt">b) Devem ser reconhecidos quando houver possibilidade.</div><div class="opt">c) Não devem ser reconhecidos enquanto permanecerem contingentes.</div><div class="opt">d) Devem ser registrados no patrimônio líquido.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>A NBC TG 25 evita reconhecer ganhos que podem nunca se realizar.</p></div></section>
+
+<section class="screen"><div class="header"><div class="curso">Bloco 5</div><div class="sub">NBC TG 18 - Influência Significativa</div></div><div class="card"><h2>Questão 19</h2><p class="question">A existência de influência significativa geralmente é evidenciada pelas formas abaixo, à exceção de uma. Assinale-a.</p><div class="options"><div class="opt">a) Indicação de funcionários para a investida.</div><div class="opt">b) Operações materiais entre investidor e investida.</div><div class="opt">c) Intercâmbio de diretores ou gerentes.</div><div class="opt">d) Fornecimento de informação técnica essencial.</div></div></div><div class="card answer"><h3>Gabarito: A</h3><p>A simples indicação de funcionários não é evidência clássica prevista para influência significativa.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 5</div><div class="sub">NBC TG 18 - Influência Significativa</div></div><div class="card"><h2>Questão 20</h2><p class="question">Presume-se influência significativa quando o investidor possui, direta ou indiretamente:</p><div class="options"><div class="opt">a) Mais de 10% do capital votante.</div><div class="opt">b) 15% ou mais do capital total.</div><div class="opt">c) 20% ou mais do poder de voto.</div><div class="opt">d) Mais de 50% do capital votante.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>A partir de 20% do poder de voto, presume-se influência significativa, salvo prova em contrário.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 5</div><div class="sub">NBC TG 18 - Influência Significativa</div></div><div class="card"><h2>Questão 21</h2><p class="question">Uma sociedade possui 25% das ações com direito a voto de outra entidade. Na ausência de evidências em contrário, presume-se que existe:</p><div class="options"><div class="opt">a) Controle.</div><div class="opt">b) Controle conjunto.</div><div class="opt">c) Influência significativa.</div><div class="opt">d) Coligação passiva.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>25% supera a presunção de 20%, logo há influência significativa.</p></div></section>
+<section class="screen"><div class="header"><div class="curso">Bloco 5</div><div class="sub">NBC TG 18 - Influência Significativa</div></div><div class="card"><h2>Questão 22</h2><p class="question">Investimento em coligada, em regra, deve ser avaliado pelo:</p><div class="options"><div class="opt">a) Valor justo.</div><div class="opt">b) Custo histórico.</div><div class="opt">c) Método da equivalência patrimonial.</div><div class="opt">d) Valor realizável líquido.</div></div></div><div class="card answer"><h3>Gabarito: C</h3><p>Coligada está associada à influência significativa e ao método da equivalência patrimonial.</p></div><div class="macete"><b>Macete:</b> 20% → Influência Significativa → Coligada → MEP.</div></section>
+
+<section class="screen"><div class="header"><div class="curso">Final</div><div class="sub">Revisão Rápida</div></div><div class="card center"><h1>Parabéns!</h1><p>Você concluiu a trilha mobile.</p><div class="divider"></div><p><b>Resumo:</b></p><p>CPC 01 não se aplica a estoques.</p><p>Fundamentais = Relevância + Representação Fidedigna.</p><p>Ativo contingente provável = nota explicativa.</p><p>Influência significativa = 20% ou mais do poder de voto.</p><button class="bigbtn" onclick="go(0)">Reiniciar</button></div></section>
+
+</div>
+<div class="nav">
+  <button class="secondary" onclick="prev()">◀ Voltar</button>
+  <button onclick="next()">Avançar ▶</button>
+  <button class="danger" onclick="go(0)">Reiniciar</button>
+</div>
+<script>
+let idx=0;
+const screens=[...document.querySelectorAll('.screen')];
+const app=document.querySelector('.app');
+const progress=document.createElement('div');
+progress.className='progress';
+progress.innerHTML='<div class="bar"></div>';
+function update(){
+  screens.forEach((s,i)=>s.classList.toggle('active',i===idx));
+  const pct=(idx)/(screens.length-1)*100;
+  const active=screens[idx];
+  if(!active.querySelector('.progress')){
+    active.insertBefore(progress, active.children[1] || null);
+  }
+  progress.querySelector('.bar').style.width=pct+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(n){idx=Math.max(0,Math.min(screens.length-1,n));update();}
+function next(){go(idx+1)}
+function prev(){go(idx-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+update();
+</script>
+</body>
+</html>
